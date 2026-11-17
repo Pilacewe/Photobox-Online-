@@ -13,6 +13,10 @@ import frameVibesImg from '../assets/frame-vibes.png';
 import framesRedImg from '../assets/redgoodvibes.png'; 
 import framekabar from '../assets/kabarbaik.png'; 
 import framejepang from '../assets/japanese.png'; 
+import ticketFrameImg from '../assets/ticket_frame.png';
+import frameMinimalisImg from '../assets/frame_minimalis.png';
+import frameLucuImg from '../assets/frame_lucu.png';
+import memoriFrameImg from '../assets/memori_frame.png'; 
 
 /* ---------------- WordsPullUp Component (Hero Text) ---------------- */
 const WordsPullUp = ({ text, className = "", showAsterisk = false, style }) => {
@@ -65,7 +69,11 @@ export default function LandingPage() {
     { name: "Toy Story Grid", type: "Gratis", image: frameVibesImg, aspect: "aspect-[3/5]", slotCount: 2, offset: "" },
     { name: "Kabar Hari Ini", type: "Premium", image: framekabar, aspect: "aspect-[3/5]", slotCount: 3, offset: "md:mt-12" },
     { name: "Good Vibes Red", type: "Gratis", image: framesRedImg, aspect: "aspect-[3/5]", slotCount: 3, offset: "" },
-    { name: "Japanese", type: "Gratis", image: framejepang, aspect: "aspect-[3/5]", slotCount: 4, offset: "md:mt-12" }
+    { name: "Japanese", type: "Gratis", image: framejepang, aspect: "aspect-[3/5]", slotCount: 4, offset: "md:mt-12" },
+    { name: "Vintage Ticket", type: "Gratis", image: ticketFrameImg, aspect: "aspect-[3/5]", slotCount: 2, offset: "" },
+    { name: "Frame Minimalis", type: "Gratis", image: frameMinimalisImg, aspect: "aspect-[3/5]", slotCount: 2, offset: "md:mt-12" },
+    { name: "Frame Lucu", type: "Gratis", image: frameLucuImg, aspect: "aspect-[3/5]", slotCount: 3, offset: "" },
+    { name: "Memori Klasik", type: "Premium", image: memoriFrameImg, aspect: "aspect-[3/5]", slotCount: 3, offset: "md:mt-12" }
   ];
 
   return (
@@ -279,7 +287,7 @@ export default function LandingPage() {
                 initial={{ y: 50, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
                 viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.8, delay: i * 0.1 }}
+                transition={{ duration: 0.8, delay: (i % 4) * 0.1 }}
                 className={`group cursor-pointer flex flex-col ${frame.offset}`} 
                 onClick={() => navigate('/templates')}
               >
