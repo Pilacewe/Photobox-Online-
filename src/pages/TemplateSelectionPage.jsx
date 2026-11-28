@@ -13,6 +13,7 @@ import frameVibesImg from '../assets/frame-vibes.png';
 import framesRedImg from '../assets/redgoodvibes.png'; 
 import framekabar from '../assets/kabarbaik.png'; 
 import framejepang from '../assets/japanese.png'; 
+import framemovie from '../assets/ticket_frame.png'; 
 
 // --- DATA BINGKAI ---
 const TEMPLATES = [
@@ -20,6 +21,7 @@ const TEMPLATES = [
   { id: 't2', name: "Good Vibes Red", category: "3 Frame", type: "Gratis", image: framesRedImg, aspect: "aspect-[3/5]", slotCount: 3 },
   { id: 'p1', name: "Kabar Hari Ini", category: "3 Frame", type: "Premium", price: "Rp 15.000", image: framekabar, aspect: "aspect-[3/5]", slotCount: 3 },
   { id: 't3', name: "Japanese", category: "4 Frame", type: "Gratis", image: framejepang, aspect: "aspect-[3/5]", slotCount: 4 },
+  { id: 't7', name: "Ticket", category: "2 Frame", type: "Gratis", image: framemovie, aspect: "aspect-[3/5]", slotCount: 2 },
   { id: 'p2', name: "Soft Romance", category: "2 Frame", type: "Premium", price: "Rp 15.000", aspect: "aspect-[3/5]", slotCount: 2 },
   { id: 't4', name: "Polaroid Classic", category: "2 Frame", type: "Gratis", image: frameVibesImg, aspect: "aspect-[3/5]", slotCount: 2 },
   { id: 'p3', name: "90s Disposable", category: "6 Frame", type: "Premium", price: "Rp 25.000", aspect: "aspect-[3/5]", slotCount: 6 },
