@@ -13,7 +13,11 @@ import frameVibesImg from '../assets/frame-vibes.png';
 import framesRedImg from '../assets/redgoodvibes.png'; 
 import framekabar from '../assets/kabarbaik.png'; 
 import framejepang from '../assets/japanese.png'; 
-import framemovie from '../assets/ticket_frame.png'; 
+import framemovie from '../assets/ticket_frame.png';
+import frameMinimalisImg from '../assets/frame_minimalis.png';
+import frameLucuImg from '../assets/frame_lucu.png';
+import memoriFrameImg from '../assets/memori_frame.png';
+import bogormemoriImg from '../assets/bogor.png';
 
 // --- DATA BINGKAI ---
 const TEMPLATES = [
@@ -26,6 +30,12 @@ const TEMPLATES = [
   { id: 't4', name: "Polaroid Classic", category: "2 Frame", type: "Gratis", image: frameVibesImg, aspect: "aspect-[3/5]", slotCount: 2 },
   { id: 'p3', name: "90s Disposable", category: "6 Frame", type: "Premium", price: "Rp 25.000", aspect: "aspect-[3/5]", slotCount: 6 },
   { id: 't5', name: "Cloud Nine", category: "3 Frame", type: "Gratis", image: frameVibesImg, aspect: "aspect-[3/5]", slotCount: 3 },
+
+  // Bingkai tambahan yang baru ditambahkan
+  { id: 't8', name: "Frame Minimalis", category: "2 Frame", type: "Gratis", image: frameMinimalisImg, aspect: "aspect-[3/5]", slotCount: 2 },
+  { id: 't9', name: "Frame Lucu", category: "3 Frame", type: "Gratis", image: frameLucuImg, aspect: "aspect-[3/5]", slotCount: 3 },
+  { id: 'p4', name: "Memori Klasik", category: "3 Frame", type: "Premium", price: "Rp 15.000", image: memoriFrameImg, aspect: "aspect-[3/5]", slotCount: 3 },
+  { id: 'p5', name: "Memori Bogor", category: "2 Frame", type: "Premium", price: "Rp 15.000", image: bogormemoriImg, aspect: "aspect-[3/5]", slotCount: 2 },
 ];
 
 const CATEGORIES = ["Semua", "2 Frame", "3 Frame", "4 Frame", "6 Frame"];
@@ -186,8 +196,10 @@ export default function TemplateSelectionPage() {
                     {template.image ? (
                       <img 
                         src={template.image} 
-                        alt={template.name} 
-                        className="absolute inset-0 w-full h-full object-contain z-10 p-3 pointer-events-none drop-shadow-md"
+                        alt={template.name}
+                        loading="lazy"
+                        decoding="async"
+                        className="absolute inset-0 w-full h-full object-contain z-10 p-3 pointer-events-none drop-shadow-md transition-transform duration-700 group-hover:scale-[1.03]"
                       />
                     ) : (
                       <div className="absolute inset-4 z-0 flex flex-col gap-2 p-3 bg-black/5 dark:bg-white/5 rounded-2xl w-full h-full justify-around">
@@ -271,7 +283,7 @@ export default function TemplateSelectionPage() {
                 
                 <div className={`w-3/4 ${selectedForPurchase.aspect} rounded-2xl overflow-hidden relative shadow-lg ${isDark ? 'bg-black/40' : 'bg-white'}`}>
                   {selectedForPurchase.image ? (
-                    <img src={selectedForPurchase.image} alt={selectedForPurchase.name} className="absolute inset-0 w-full h-full object-contain p-2 drop-shadow-md" />
+                    <img src={selectedForPurchase.image} alt={selectedForPurchase.name} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-contain p-2 drop-shadow-md" />
                   ) : (
                      <div className="absolute inset-2 z-0 flex flex-col gap-1.5 p-2 bg-black/5 dark:bg-white/5 rounded-xl w-full h-full justify-around">
                        {Array.from({ length: selectedForPurchase.slotCount }).map((_, slot) => (

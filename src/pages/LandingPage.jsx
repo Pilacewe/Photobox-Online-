@@ -17,6 +17,7 @@ import ticketFrameImg from '../assets/ticket_frame.png';
 import frameMinimalisImg from '../assets/frame_minimalis.png';
 import frameLucuImg from '../assets/frame_lucu.png';
 import memoriFrameImg from '../assets/memori_frame.png'; 
+import bogormemori from '../assets/bogor.png'; 
 
 /* ---------------- WordsPullUp Component (Hero Text) ---------------- */
 const WordsPullUp = ({ text, className = "", showAsterisk = false, style }) => {
@@ -73,7 +74,8 @@ export default function LandingPage() {
     { name: "Vintage Ticket", type: "Gratis", image: ticketFrameImg, aspect: "aspect-[3/5]", slotCount: 2, offset: "" },
     { name: "Frame Minimalis", type: "Gratis", image: frameMinimalisImg, aspect: "aspect-[3/5]", slotCount: 2, offset: "md:mt-12" },
     { name: "Frame Lucu", type: "Gratis", image: frameLucuImg, aspect: "aspect-[3/5]", slotCount: 3, offset: "" },
-    { name: "Memori Klasik", type: "Premium", image: memoriFrameImg, aspect: "aspect-[3/5]", slotCount: 3, offset: "md:mt-12" }
+    { name: "Memori Klasik", type: "Premium", image: memoriFrameImg, aspect: "aspect-[3/5]", slotCount: 3, offset: "md:mt-12" },
+    { name: "Memori Bogor", type: "Premium", image: bogormemori, aspect: "aspect-[3/5]", slotCount: 2, offset: "md:mt-12" }
   ];
 
   return (
@@ -280,10 +282,10 @@ export default function LandingPage() {
             </motion.button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
             {SHOWCASE_FRAMES.map((frame, i) => (
               <motion.div 
-                key={i}
+                key={frame.name}
                 initial={{ y: 50, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
                 viewport={{ once: true, margin: "-50px" }}
@@ -291,16 +293,20 @@ export default function LandingPage() {
                 className={`group cursor-pointer flex flex-col ${frame.offset}`} 
                 onClick={() => navigate('/templates')}
               >
-                <div className={`${frame.aspect} w-full rounded-[2rem] overflow-hidden relative p-3 flex flex-col items-center justify-center border transition-all duration-700 ${theme.cardBg} ${theme.border} group-hover:border-current shadow-sm group-hover:shadow-xl`}>
-                  
+                <div className={`${frame.aspect} w-full rounded-[1.5rem] md:rounded-[2rem] overflow-hidden relative flex flex-col items-center justify-center border transition-all duration-700 ${theme.cardBg} ${theme.border} group-hover:border-current shadow-sm group-hover:shadow-xl`}>
+                  {/* Preview bingkai: object-contain menjaga seluruh desain tetap terlihat */}
                   {frame.image ? (
-                    <img 
-                      src={frame.image} 
-                      alt={frame.name} 
-                      className="absolute inset-0 w-full h-full object-contain z-10 p-3 pointer-events-none drop-shadow-md"
+                    <img
+                      src={frame.image}
+                      alt={`Preview ${frame.name}`}
+                      title={frame.name}
+                      loading="lazy"
+                      decoding="async"
+                      draggable="false"
+                      className="absolute inset-0 z-10 h-full w-full object-contain p-2 sm:p-3 md:p-4 pointer-events-none drop-shadow-md transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                   ) : (
-                    <div className="absolute inset-4 z-0 flex flex-col gap-2 p-3 bg-black/5 dark:bg-white/5 rounded-2xl w-full h-full justify-around">
+                    <div className="absolute inset-3 z-0 flex flex-col gap-2 p-3 bg-black/5 dark:bg-white/5 rounded-2xl justify-around">
                       {Array.from({ length: frame.slotCount }).map((_, slot) => (
                         <div key={slot} className={`flex-1 rounded-xl w-full border opacity-40 ${isDark ? 'bg-black/80 border-white/10' : 'bg-white border-black/10'}`} />
                       ))}
