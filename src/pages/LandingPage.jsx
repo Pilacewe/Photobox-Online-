@@ -75,7 +75,7 @@ export default function LandingPage() {
     { name: "Frame Minimalis", type: "Gratis", image: frameMinimalisImg, aspect: "aspect-[3/5]", slotCount: 2, offset: "md:mt-12" },
     { name: "Frame Lucu", type: "Gratis", image: frameLucuImg, aspect: "aspect-[3/5]", slotCount: 3, offset: "" },
     { name: "Memori Klasik", type: "Premium", image: memoriFrameImg, aspect: "aspect-[3/5]", slotCount: 3, offset: "md:mt-12" },
-    { name: "Memori Bogor", type: "Premium", image: bogormemori, aspect: "aspect-[3/5]", slotCount: 2, offset: "md:mt-12" }
+    { name: "Memori Bogor", type: "Gratis", image: bogormemori, aspect: "aspect-[3/5]", slotCount: 2, offset: "md:mt-12" }
   ];
 
   return (
