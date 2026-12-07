@@ -168,7 +168,7 @@ export default function LandingPage() {
                   className="font-medium leading-[0.85] tracking-[-0.05em] text-[20vw] sm:text-[18vw] md:text-[16vw] lg:text-[14vw] xl:text-[13vw]"
                   style={{ color: "#E1E0CC" }}
                 >
-                  <WordsPullUp text="Photoboox" showAsterisk />
+                  <WordsPullUp text="FilaPhoto" showAsterisk />
                 </h1>
               </div>
 

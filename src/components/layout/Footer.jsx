@@ -66,7 +66,7 @@ export default function Footer() {
         <div className={`pt-8 border-t flex flex-col md:flex-row justify-between items-center gap-6 transition-colors ${theme.border}`}>
           
           <p className={`text-xs font-light tracking-wider transition-colors ${isDark ? 'text-[#E1E0CC]/40' : 'text-gray-400'}`}>
-            © {new Date().getFullYear()} Photoboox. Hak Cipta Dilindungi.
+            © {new Date().getFullYear()} Photoboox. Hak Cipta Dilindungi by FILA PRASETYO KURNIAWAN.
           </p>
           
           <div className={`flex items-center gap-1.5 text-xs font-light tracking-wide transition-colors ${isDark ? 'text-[#E1E0CC]/60' : 'text-gray-500'}`}>
